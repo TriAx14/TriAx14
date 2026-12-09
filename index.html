@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateo Dubor – Alternant cybersécurité</title>
+<meta name="description" content="Portfolio de Mateo Dubor, alternant en cybersécurité à la Douane (DNSCE) : Active Directory, réseaux, Python et outil de vérification d’intégrité de fichiers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0a0a0a;--w:#fff;--g:#6a6a6a;--l:#d9d9d9;--red:#e30613;--m:24px;
+ --f:"Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:400 1rem/1.5 var(--f);color:var(--k);background:var(--w);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.page{width:min(1320px,100% - 48px);margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--m)}
+.sm{font-size:.875rem;color:var(--g)}
+em{font-style:normal;color:var(--red)}
+
+/* Barre */
+header.bar{position:sticky;top:0;z-index:20;background:var(--w);border-bottom:1px solid var(--k)}
+.bar .g12{height:52px;align-items:center;font-size:.9rem;font-weight:500}
+.bar .id{grid-column:1/4;font-weight:800;letter-spacing:-.02em}
+.bar nav{grid-column:5/13;display:flex;gap:28px;justify-content:flex-end}
+.bar a{text-decoration:none}.bar a:hover{color:var(--red)}
+@media(max-width:760px){.bar nav a:not(:last-child){display:none}.bar .id{grid-column:1/7}.bar nav{grid-column:7/13}}
+
+/* En-tête de section */
+section{border-top:1px solid var(--k);padding:20px 0 clamp(70px,9vw,130px)}
+.sh{margin-bottom:clamp(36px,5vw,64px)}
+.sh .n{grid-column:1/3;font-weight:700;color:var(--red)}
+.sh h2{grid-column:3/13;font:800 clamp(2.6rem,7.5vw,6.4rem)/.92 var(--f);letter-spacing:-.045em;text-wrap:balance}
+@media(max-width:760px){.sh .n,.sh h2{grid-column:1/13}.sh .n{margin-bottom:8px}}
+
+/* Profil */
+.hero{border-top:0;padding-top:clamp(40px,6vw,80px)}
+h1{grid-column:1/10;font:800 clamp(4.4rem,16.5vw,14.5rem)/.8 var(--f);letter-spacing:-.065em;margin-left:-.04em}
+h1 i{font-style:normal;color:var(--red)}
+.fp{grid-column:10/13;align-self:end}
+.fp .bm{margin-bottom:10px}
+.facts{margin-top:clamp(40px,6vw,90px);border-top:1px solid var(--k);padding-top:14px;row-gap:24px}
+.facts div{grid-column:span 3}
+.facts b{display:block;font-weight:700;margin-bottom:2px}
+.facts a{text-decoration:none;border-bottom:1px solid var(--k)}.facts a:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:900px){h1,.fp{grid-column:1/13}.fp{margin-top:34px;max-width:260px}.facts div{grid-column:span 6}}
+
+/* Bitmap d'empreinte */
+.bm{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;width:100%}
+.bm u{aspect-ratio:1;background:var(--l);text-decoration:none}
+.bm u.on{background:var(--k)}.bm u.bad{background:var(--red)}
+.bm.live u{animation:pop .5s both;animation-delay:calc(var(--i)*3ms)}
+@keyframes pop{from{opacity:0}}
+
+/* Projet */
+.lead{font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.35;font-weight:500;letter-spacing:-.01em;grid-column:3/11}
+.cols{margin-top:clamp(34px,5vw,60px);row-gap:44px}
+.feat{grid-column:3/8}
+.feat ol{list-style:none;padding:0;counter-reset:f;border-top:1px solid var(--k)}
+.feat li{counter-increment:f;display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-bottom:1px solid var(--l)}
+.feat li::before{content:counter(f);color:var(--red);font-weight:700}
+.feat b{font-weight:700}
+.act{grid-column:9/13;align-self:start;display:grid;gap:10px}
+.act h3{font-size:1.1rem;font-weight:700}
+.btn{display:block;padding:14px 18px;background:var(--k);color:var(--w);text-decoration:none;font-weight:700;border:1px solid var(--k);transition:background .15s,color .15s}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.o{background:var(--w);color:var(--k)}.btn.o:hover{background:var(--k);color:var(--w);border-color:var(--k)}
+.stack{margin-top:6px}
+.demo{grid-column:1/13;border-top:1px solid var(--k);padding-top:20px;row-gap:28px}
+.demo h3{grid-column:1/3;font-size:1.1rem;font-weight:700}
+.ctl{grid-column:3/8;display:grid;gap:16px;align-content:start}
+.out{grid-column:9/13;display:grid;gap:14px;align-content:start}
+.demo label.l{display:block;font-size:.875rem;color:var(--g);margin-bottom:4px}
+.drop{position:relative;display:block;padding:20px 16px;border:1px dashed var(--k);cursor:pointer;transition:background .15s}
+.drop:hover,.drop.over{background:var(--k);color:var(--w)}
+.drop b{font-weight:700;word-break:break-all}.drop span{display:block;font-size:.875rem;opacity:.7}.drop input{position:absolute;opacity:0;pointer-events:none}
+.field,.demo select{width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--k);background:transparent;color:var(--k);font:400 .95rem var(--mono);border-radius:0}
+.demo select{font:500 1rem var(--f)}textarea.field{resize:vertical;min-height:58px}
+.row{display:grid;grid-template-columns:1fr 120px;gap:var(--m)}
+.digest{font:400 .8rem/1.5 var(--mono);word-break:break-all;color:var(--g);min-height:4.5em}
+.digest.set{color:var(--k)}
+.verdict{display:none;padding:12px 14px;font-weight:700}
+.verdict.ok{display:block;background:var(--k);color:var(--w)}.verdict.bad{display:block;background:var(--red);color:var(--w)}
+.verdict.neutral{display:block;border:1px solid var(--k);font-weight:400}
+.cap{font-size:.8rem;color:var(--g)}
+.code{grid-column:1/13;border-top:1px solid var(--k);padding-top:20px;row-gap:20px}
+.code h3{grid-column:1/3;font-size:1.1rem;font-weight:700}
+.code p{grid-column:3/8}
+pre{grid-column:3/13;font:400 .9rem/1.8 var(--mono);overflow-x:auto;padding:22px;background:var(--k);color:var(--w)}
+.kw{color:#ff6b73}.fn{color:#fff;font-weight:500}.st{color:#a9a9a9}
+@media(max-width:900px){.lead,.feat,.act,.ctl,.out,.code p,pre,.demo h3,.code h3{grid-column:1/13}}
+
+/* Parcours */
+.rows{border-top:1px solid var(--k)}
+.rw{border-bottom:1px solid var(--k);padding:22px 0;row-gap:12px}
+.rw .y{grid-column:1/4;font:800 clamp(2.4rem,5vw,4.2rem)/.9 var(--f);letter-spacing:-.05em}
+.rw h3{grid-column:4/9;font-size:1.25rem;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.rw h3 span{display:block;font-weight:400;color:var(--g);font-size:.95rem;margin-top:4px;letter-spacing:0}
+.rw ul{grid-column:9/13;padding-left:1.1em;display:grid;gap:5px;font-size:.95rem}
+@media(max-width:900px){.rw .y,.rw h3,.rw ul{grid-column:1/13}}
+
+/* Compétences */
+.stat{border-top:1px solid var(--k);padding-top:20px;row-gap:12px;margin-bottom:60px}
+.stat strong{grid-column:1/6;font:800 clamp(7rem,22vw,17rem)/.78 var(--f);letter-spacing:-.07em}
+.stat p{grid-column:7/12;align-self:end;font-size:1.2rem;line-height:1.35}
+.cats{row-gap:34px}
+.cat{grid-column:span 3;border-top:1px solid var(--k);padding-top:14px}
+.cat h3{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.cat ul{list-style:none;padding:0;display:grid;gap:4px}
+.certs{margin-top:70px;border-top:1px solid var(--k);padding-top:20px;row-gap:0}
+.certs h3{grid-column:1/4;font-size:1.1rem;font-weight:700}
+.certs ul{grid-column:4/13;list-style:none;padding:0}
+.certs li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--l)}
+.certs li span{color:var(--g);white-space:nowrap}
+@media(max-width:900px){.stat strong,.stat p{grid-column:1/13}.cat{grid-column:span 6}.certs h3,.certs ul{grid-column:1/13}.certs h3{margin-bottom:10px}}
+@media(max-width:560px){.cat{grid-column:1/13}}
+
+/* Contact */
+.mail{grid-column:1/13;font:800 clamp(1.7rem,7.2vw,6.4rem)/1 var(--f);letter-spacing:-.05em;text-decoration:none;word-break:break-all;display:block;border-bottom:3px solid var(--k);padding-bottom:12px;transition:color .15s,border-color .15s}
+.mail:hover{color:var(--red);border-color:var(--red)}
+.ct{margin-top:30px;row-gap:16px}
+.ct p{grid-column:1/6;font-size:1.25rem;line-height:1.35}
+.ct div{grid-column:9/13}
+@media(max-width:900px){.ct p,.ct div{grid-column:1/13}}
+footer{border-top:1px solid var(--k);padding:18px 0 30px;font-size:.875rem;color:var(--g)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="page g12">
+  <a class="id" href="#top">Mateo Dubor</a>
+  <nav aria-label="Navigation principale"><a href="#projet">Projet</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main class="page">
+  <section class="hero" id="top">
+    <div class="g12">
+      <h1>Mateo<br>Dubor<i>.</i></h1>
+      <figure class="fp" aria-label="Empreinte SHA-256 du nom Mateo Dubor">
+        <div class="bm live" id="hbm"></div>
+        <figcaption class="cap">SHA-256 de « Mateo Dubor », calculé dans votre navigateur. Chaque carré est un bit.</figcaption>
+      </figure>
+    </div>
+    <div class="g12 facts">
+      <div><b>Alternant cybersécurité</b>Service PSA, DNSCE (Douane). Active Directory national, modèle de tiering.</div>
+      <div><b>Formation</b>Bachelor en alternance, après un BTS CIEL.</div>
+      <div><b>Domaines</b>Réseaux, systèmes, Python, intégrité des données.</div>
+      <div><b>Contact</b><a href="mailto:mateo.dubor65@gmail.com">mateo.dubor65@gmail.com</a></div>
+    </div>
+  </section>
+
+  <section id="projet">
+    <div class="g12 sh"><span class="n">01</span><h2>Un outil qui dit si un fichier a bougé.</h2></div>
+    <div class="g12"><p class="lead">File Integrity Checker est né pendant mon stage en préfecture. Application de bureau en Python, elle en est aujourd’hui à sa version 7.</p></div>
+    <div class="g12 cols">
+      <div class="feat"><ol>
+        <li><span><b>Quatre algorithmes.</b> MD5, SHA-1, SHA-256 et SHA-512.</span></li>
+        <li><span><b>Vérification contre un hash de référence,</b> avec contrôle de la longueur et des caractères avant de comparer.</span></li>
+        <li><span><b>Comparaison de deux fichiers,</b> qui signale aussi un fichier modifié depuis la dernière vérification.</span></li>
+        <li><span><b>Journal horodaté</b> de chaque action et historique intégré.</span></li>
+        <li><span><b>Interface fluide :</b> les calculs tournent dans un thread séparé.</span></li>
+      </ol></div>
+      <div class="act">
+        <h3>Technologies</h3><p class="stack sm">Python, CustomTkinter, hashlib, threading</p>
+        <a class="btn" href="file_integrity_checkerV7.exe" download>Télécharger l’application (.exe)</a>
+        <a class="btn o" href="file_integrity_checkerV7.py">Lire le code (.py)</a>
+      </div>
+
+      <div class="g12 demo">
+        <h3>Essayer</h3>
+        <div class="ctl">
+          <label class="drop" id="drop"><input type="file" id="file"><b id="dt">Déposer un fichier ici</b><span id="ds">ou cliquer pour en choisir un. Rien n’est envoyé, le calcul reste dans votre navigateur.</span></label>
+          <div><label class="l" for="txt">Ou saisir un texte</label><textarea class="field" id="txt" spellcheck="false" placeholder="Changez une lettre : toute l’empreinte change"></textarea></div>
+          <div class="row">
+            <div><label class="l" for="ref">Hash de référence (facultatif)</label><input class="field" id="ref" spellcheck="false" autocomplete="off" placeholder="Collez le hash attendu"></div>
+            <div><label class="l" for="algo">Algorithme</label><select id="algo"><option>SHA-256</option><option>SHA-512</option><option>SHA-1</option></select></div>
+          </div>
+        </div>
+        <div class="out">
+          <div class="bm" id="bm" aria-hidden="true"></div>
+          <p class="cap" id="cap">En noir, les bits à 1. Avec une référence, les bits qui diffèrent passent en rouge.</p>
+          <div class="digest" id="digest" aria-live="polite">L’empreinte apparaîtra ici.</div>
+          <div class="verdict" id="verdict" role="status"></div>
+        </div>
+      </div>
+
+      <div class="g12 code">
+        <h3>Lecture par blocs</h3><p>Le fichier est lu 4 096 octets à la fois, sans jamais être chargé entièrement en mémoire.</p>
+<pre><span class="kw">def</span> <span class="fn">calculate_file_hash</span>(self, file_path):
+    hash_obj = <span class="fn">getattr</span>(hashlib, self.algorithm)()
+    <span class="kw">with</span> <span class="fn">open</span>(file_path, <span class="st">'rb'</span>) <span class="kw">as</span> f:
+        <span class="kw">for</span> chunk <span class="kw">in</span> <span class="fn">iter</span>(<span class="kw">lambda</span>: f.read(<span class="st">4096</span>), <span class="st">b""</span>):
+            hash_obj.update(chunk)
+    <span class="kw">return</span> hash_obj.hexdigest()</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="g12 sh"><span class="n">02</span><h2>Du bac à l’alternance.</h2></div>
+    <div class="rows">
+      <article class="g12 rw"><div class="y">2026</div><h3>Alternant Bachelor, service PSA<span>DNSCE (Douane), depuis septembre 2026</span></h3><ul><li>Participation à la gestion de l’Active Directory national selon un modèle de tiering.</li><li>Traitement de tickets d’incidents et de demandes.</li></ul></article>
+      <article class="g12 rw"><div class="y">2025</div><h3>Stagiaire informatique et cybersécurité<span>SIDSIC, Préfecture des Hautes-Pyrénées, mai – juin 2025</span></h3><ul><li>Segmentation réseau (VLAN) pour la ToIP et la vidéosurveillance sur un parc de 469 communes.</li><li>Durcissement de 20 postes selon les protocoles Asset Security.</li><li>Développement de l’outil Python de vérification d’intégrité.</li><li>Déploiement de visioconférence Poly Studio X32 (SIP, H.323).</li></ul></article>
+      <article class="g12 rw"><div class="y">2024</div><h3>BTS CIEL<span>Cybersécurité, Informatique et Réseaux, Électronique, Saint Pierre Institut, 2024 – 2026</span></h3><ul><li>Spécialisation réseaux et sécurité des systèmes.</li></ul></article>
+      <article class="g12 rw"><div class="y">2022</div><h3>Baccalauréat technologique STI2D, mention<span>Lycée Jean Dupuy, Tarbes, 2022 – 2024</span></h3></article>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="g12 sh"><span class="n">03</span><h2>Compétences.</h2></div>
+    <div class="g12 stat"><strong>31</strong><p>challenges validés sur Root-Me sous le pseudo 8ball, soit 315 points, surtout en stéganographie et en sécurité web.</p></div>
+    <div class="g12 cats">
+      <div class="cat"><h3>Cybersécurité</h3><ul><li>Durcissement de postes</li><li>Intégrité par hachage</li><li>Gestion des risques</li><li>CTF</li></ul></div>
+      <div class="cat"><h3>Réseaux</h3><ul><li>Segmentation VLAN</li><li>ToIP</li><li>Vidéosurveillance IP</li><li>SIP, H.323</li></ul></div>
+      <div class="cat"><h3>Systèmes</h3><ul><li>Active Directory, tiering</li><li>Linux</li><li>Gestion de tickets</li><li>Support utilisateurs</li></ul></div>
+      <div class="cat"><h3>Développement</h3><ul><li>Python</li><li>SQL</li><li>Automatisation</li></ul></div>
+    </div>
+    <div class="g12 certs">
+      <h3>Certifications</h3>
+      <ul>
+        <li>Google, Tools of the Trade: Linux and SQL<span>déc. 2026</span></li><li>Google, Connect and Protect: Networks and Network Security<span>nov. 2025</span></li>
+        <li>Google, Play It Safe: Manage Security Risks<span>sept. 2025</span></li><li>Google, Foundations of Cybersecurity<span>août 2025</span></li>
+        <li>IBM, Explore Emerging Tech<span>sept. 2025</span></li><li>IBM, Cybersecurity Fundamentals<span>nov. 2024</span></li>
+        <li>IBM, Information Technology Fundamentals<span>nov. 2024</span></li><li>PSC1 et BAFA<span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="g12 sh"><span class="n">04</span><h2>Prochaine étape : un Mastère en alternance.</h2></div>
+    <div class="g12"><a class="mail" href="mailto:mateo.dubor65@gmail.com">mateo.dubor65@gmail.com</a></div>
+    <div class="g12 ct">
+      <p>Je cherche une entreprise qui veut former un alternant en cybersécurité. Écrivez-moi, je réponds vite.</p>
+      <div><a class="btn" href="https://www.linkedin.com/in/mateo-dubor" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="page">© 2026 Mateo Dubor</div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LEN={'SHA-1':40,'SHA-256':64,'SHA-512':128}, data=null, token=0;
+  var dg=$('#digest'), vd=$('#verdict'), bm=$('#bm');
+
+  /* Un carré par bit : l'empreinte devient une image */
+  function bits(hex){var o=[];for(var i=0;i<hex.length;i++){var n=parseInt(hex[i],16);o.push(n>>3&1,n>>2&1,n>>1&1,n&1)}return o}
+  function paint(el,hex,ref){
+    var b=bits(hex), r=ref&&ref.length===hex.length&&/^[0-9a-f]+$/.test(ref)?bits(ref):null, h='';
+    for(var i=0;i<b.length;i++){var c=r?(b[i]!==r[i]?'bad':b[i]?'on':''):(b[i]?'on':''); h+='<u class="'+c+'" style="--i:'+i+'"></u>'}
+    el.innerHTML=h;
+  }
+  async function sha(buf,algo){var d=await crypto.subtle.digest(algo,buf);return Array.from(new Uint8Array(d),function(x){return x.toString(16).padStart(2,'0')}).join('')}
+
+  /* Empreinte du hero */
+  if(window.crypto&&crypto.subtle) sha(new TextEncoder().encode('Mateo Dubor'),'SHA-256').then(function(h){paint($('#hbm'),h)});
+  else $('.fp').style.display='none';
+
+  function fmt(n){return n<1024?n+' octets':n<1048576?(n/1024).toFixed(1)+' Ko':(n/1048576).toFixed(1)+' Mo'}
+  function say(c,m){vd.className='verdict '+c; vd.textContent=m}
+  function check(hex){
+    var ref=$('#ref').value.trim().toLowerCase(), a=$('#algo').value;
+    paint(bm,hex||'',''); if(!hex){bm.innerHTML=''}
+    if(!ref){vd.className='verdict';return}
+    if(ref.length!==LEN[a]) return say('neutral','Hash de référence invalide pour '+a+' : '+LEN[a]+' caractères attendus, '+ref.length+' reçus.');
+    if(!/^[0-9a-f]+$/.test(ref)) return say('neutral','Le hash de référence contient des caractères non hexadécimaux.');
+    if(!hex) return say('neutral','Ajoutez un fichier ou un texte pour lancer la vérification.');
+    paint(bm,hex,ref);
+    hex===ref?say('ok','Intégrité confirmée : rien n’a bougé.'):say('bad','Intégrité compromise : le contenu est différent.');
+  }
+  async function run(){
+    var id=++token;
+    if(!data){dg.className='digest';dg.textContent='L’empreinte apparaîtra ici.';dg.dataset.hex='';bm.innerHTML='';vd.className='verdict';return}
+    if(!(window.crypto&&crypto.subtle)){dg.textContent='Le calcul nécessite une page en HTTPS.';return}
+    var hex=await sha(data,$('#algo').value); if(id!==token)return;
+    dg.className='digest set'; dg.textContent=hex; dg.dataset.hex=hex; bm.classList.toggle('live',!reduce); check(hex);
+  }
+  async function take(f){ if(!f)return; data=new Uint8Array(await f.arrayBuffer()); $('#dt').textContent=f.name; $('#ds').textContent=fmt(f.size); $('#txt').value=''; run() }
+  $('#file').addEventListener('change',function(e){take(e.target.files[0])});
+  var dr=$('#drop');
+  ['dragenter','dragover'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.remove('over')})});
+  dr.addEventListener('drop',function(e){take(e.dataTransfer.files[0])});
+  $('#txt').addEventListener('input',function(e){var v=e.target.value; data=v?new TextEncoder().encode(v):null; $('#dt').textContent='Déposer un fichier ici'; $('#ds').textContent='ou cliquer pour en choisir un. Rien n’est envoyé, le calcul reste dans votre navigateur.'; run()});
+  $('#algo').addEventListener('change',run);
+  $('#ref').addEventListener('input',function(){check(data&&dg.dataset.hex?dg.dataset.hex:'')});
+})();
+</script>
+</body>
+</html>
